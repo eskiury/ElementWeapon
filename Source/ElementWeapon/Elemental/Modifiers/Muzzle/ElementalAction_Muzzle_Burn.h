@@ -22,5 +22,5 @@ public:
 
 	virtual void OnStatusExpired(class UStatusComponent* TargetComp, const struct FActiveStatusEffect& EffectData) const override;
 
-
+	virtual void OnStatusHitted(class UStatusComponent* TargetComp, struct FActiveStatusEffect& EffectData) const override;
 };
