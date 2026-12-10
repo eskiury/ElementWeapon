@@ -25,7 +25,7 @@ An FPS gun built from three parts: trigger, barrel and muzzle. Elements slot int
 
 [`AWeaponBase`](Source/ElementWeapon/Weapon/Standard/WeaponBase.cpp) is a container with three slots. `EquipComponent` destroys the component in a slot and creates the new one at runtime. There is one gun class, and the parts you plug into it decide how it behaves.
 
-An element is a [`UElementalDataAsset`](Source/ElementWeapon/Elemental/ElementalDataAsset.h) with one action per part: fire mode, impact, barrel and muzzle. Each action is a small `UObject` subclass that a designer picks in the editor. Adding a behaviour means writing one new subclass; the weapon code stays as it is. The weapon passes the shot from one part to the next, which is why the parts don't need to know about each other.
+An element is a [`UElementalDataAsset`](Source/ElementWeapon/Elemental/ElementalDataAsset.h) with one action per part: fire mode, impact, barrel and muzzle. Each action is a small `UObject` subclass that a designer picks in the editor. Adding a behaviour means writing one new subclass; the weapon code stays as it is. The weapon itself passes the shot from one part to the next, so the parts never call each other.
 
 [`UWeaponBarrelComponent`](Source/ElementWeapon/Weapon/Components/WeaponBarrelComponent.cpp) delivers the shot in one of three ways: a projectile, a hitscan that pierces, or a stream. Barrel elements can also split a shot into a random spread or an even fan. To aim, it traces from the camera to find what's under the crosshair, then fires from the muzzle socket towards that point.
 
